@@ -17,7 +17,7 @@ namespace SeleniumTests
         {
             driver = new ChromeDriver();
             driver.Manage().Window.Maximize();
-            // Неявне очікування, щоб елементи встигали провантажитись
+            // РќРµСЏРІРЅРµ РѕС‡С–РєСѓРІР°РЅРЅСЏ, С‰РѕР± РµР»РµРјРµРЅС‚Рё РІСЃС‚РёРіР°Р»Рё РїСЂРѕРІР°РЅС‚Р°Р¶РёС‚РёСЃСЊ
             driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(5);
         }
 
@@ -28,12 +28,12 @@ namespace SeleniumTests
             driver.Navigate().GoToUrl($"{BaseUrl}/checkboxes");
             var checkbox1 = driver.FindElements(By.CssSelector("input[type='checkbox']"))[0];
 
-            // За замовчуванням 1-й чекбокс порожній. Клікаємо, щоб вибрати.
+            // Р—Р° Р·Р°РјРѕРІС‡СѓРІР°РЅРЅСЏРј 1-Р№ С‡РµРєР±РѕРєСЃ РїРѕСЂРѕР¶РЅС–Р№. РљР»С–РєР°С”РјРѕ, С‰РѕР± РІРёР±СЂР°С‚Рё.
             if (!checkbox1.Selected)
             {
                 checkbox1.Click();
             }
-            Assert.IsTrue(checkbox1.Selected, "Чекбокс 1 має бути вибраний після кліку.");
+            Assert.IsTrue(checkbox1.Selected, "Р§РµРєР±РѕРєСЃ 1 РјР°С” Р±СѓС‚Рё РІРёР±СЂР°РЅРёР№ РїС–СЃР»СЏ РєР»С–РєСѓ.");
         }
 
         // 2. Add/Remove Elements
@@ -46,7 +46,7 @@ namespace SeleniumTests
             addButton.Click();
 
             var deleteButton = driver.FindElement(By.ClassName("added-manually"));
-            Assert.IsTrue(deleteButton.Displayed, "Кнопка Delete має з'явитися після кліку на Add.");
+            Assert.IsTrue(deleteButton.Displayed, "РљРЅРѕРїРєР° Delete РјР°С” Р·'СЏРІРёС‚РёСЃСЏ РїС–СЃР»СЏ РєР»С–РєСѓ РЅР° Add.");
         }
 
         // 3. Dropdown
@@ -58,7 +58,7 @@ namespace SeleniumTests
 
             dropdown.SelectByText("Option 1");
 
-            Assert.AreEqual("Option 1", dropdown.SelectedOption.Text, "Має бути вибрана Option 1");
+            Assert.AreEqual("Option 1", dropdown.SelectedOption.Text, "РњР°С” Р±СѓС‚Рё РІРёР±СЂР°РЅР° Option 1");
         }
 
         // 4. Inputs
@@ -70,9 +70,9 @@ namespace SeleniumTests
 
             inputField.SendKeys("12345");
 
-            // Отримуємо значення атрибуту value
+            // РћС‚СЂРёРјСѓС”РјРѕ Р·РЅР°С‡РµРЅРЅСЏ Р°С‚СЂРёР±СѓС‚Сѓ value
             string enteredValue = inputField.GetAttribute("value");
-            Assert.AreEqual("12345", enteredValue, "Поле має містити введені цифри.");
+            Assert.AreEqual("12345", enteredValue, "РџРѕР»Рµ РјР°С” РјС–СЃС‚РёС‚Рё РІРІРµРґРµРЅС– С†РёС„СЂРё.");
         }
 
         // 5. Status Codes
@@ -83,7 +83,7 @@ namespace SeleniumTests
             driver.FindElement(By.LinkText("200")).Click();
 
             var textBody = driver.FindElement(By.TagName("body")).Text;
-            Assert.IsTrue(textBody.Contains("200 status code"), "Сторінка має повідомляти про 200 статус.");
+            Assert.IsTrue(textBody.Contains("200 status code"), "РЎС‚РѕСЂС–РЅРєР° РјР°С” РїРѕРІС–РґРѕРјР»СЏС‚Рё РїСЂРѕ 200 СЃС‚Р°С‚СѓСЃ.");
         }
 
         // 6. Nested Frames
@@ -92,11 +92,11 @@ namespace SeleniumTests
         {
             driver.Navigate().GoToUrl($"{BaseUrl}/nested_frames");
 
-            // Перемикаємось на нижній фрейм
+            // РџРµСЂРµРјРёРєР°С”РјРѕСЃСЊ РЅР° РЅРёР¶РЅС–Р№ С„СЂРµР№Рј
             driver.SwitchTo().Frame("frame-bottom");
 
             var bodyText = driver.FindElement(By.TagName("body")).Text;
-            Assert.AreEqual("BOTTOM", bodyText.Trim(), "Текст у нижньому фреймі має бути BOTTOM");
+            Assert.AreEqual("BOTTOM", bodyText.Trim(), "РўРµРєСЃС‚ Сѓ РЅРёР¶РЅСЊРѕРјСѓ С„СЂРµР№РјС– РјР°С” Р±СѓС‚Рё BOTTOM");
         }
 
         // 7. Form Authentication
@@ -110,7 +110,7 @@ namespace SeleniumTests
             driver.FindElement(By.TagName("button")).Click();
 
             var successMessage = driver.FindElement(By.Id("flash")).Text;
-            Assert.IsTrue(successMessage.Contains("You logged into a secure area"), "Має бути повідомлення про успішний вхід.");
+            Assert.IsTrue(successMessage.Contains("You logged into a secure area"), "РњР°С” Р±СѓС‚Рё РїРѕРІС–РґРѕРјР»РµРЅРЅСЏ РїСЂРѕ СѓСЃРїС–С€РЅРёР№ РІС…С–Рґ.");
         }
 
         // 8. Dynamic Content
@@ -119,12 +119,12 @@ namespace SeleniumTests
         {
             driver.Navigate().GoToUrl($"{BaseUrl}/dynamic_content");
 
-            // Перевіряємо, що на сторінці є 3 блоки з контентом
+            // РџРµСЂРµРІС–СЂСЏС”РјРѕ, С‰Рѕ РЅР° СЃС‚РѕСЂС–РЅС†С– С” 3 Р±Р»РѕРєРё Р· РєРѕРЅС‚РµРЅС‚РѕРј
             var rows = driver.FindElements(By.ClassName("row"));
-            // (Всього row там більше, але контентних зазвичай 3 основних у блоці #content)
+            // (Р’СЃСЊРѕРіРѕ row С‚Р°Рј Р±С–Р»СЊС€Рµ, Р°Р»Рµ РєРѕРЅС‚РµРЅС‚РЅРёС… Р·Р°Р·РІРёС‡Р°Р№ 3 РѕСЃРЅРѕРІРЅРёС… Сѓ Р±Р»РѕС†С– #content)
             var contentRows = driver.FindElements(By.XPath("//div[@id='content']//div[@class='row']"));
 
-            Assert.GreaterOrEqual(contentRows.Count, 3, "Має бути мінімум 3 динамічні блоки.");
+            Assert.GreaterOrEqual(contentRows.Count, 3, "РњР°С” Р±СѓС‚Рё РјС–РЅС–РјСѓРј 3 РґРёРЅР°РјС–С‡РЅС– Р±Р»РѕРєРё.");
         }
 
         // 9. Disappearing Elements
@@ -133,9 +133,9 @@ namespace SeleniumTests
         {
             driver.Navigate().GoToUrl($"{BaseUrl}/disappearing_elements");
 
-            // Кнопка Home зазвичай завжди є, перевіримо її наявність
+            // РљРЅРѕРїРєР° Home Р·Р°Р·РІРёС‡Р°Р№ Р·Р°РІР¶РґРё С”, РїРµСЂРµРІС–СЂРёРјРѕ С—С— РЅР°СЏРІРЅС–СЃС‚СЊ
             var homeButton = driver.FindElement(By.LinkText("Home"));
-            Assert.IsTrue(homeButton.Displayed, "Кнопка Home має відображатися.");
+            Assert.IsTrue(homeButton.Displayed, "РљРЅРѕРїРєР° Home РјР°С” РІС–РґРѕР±СЂР°Р¶Р°С‚РёСЃСЏ.");
         }
 
         // 10. Hover
@@ -147,12 +147,12 @@ namespace SeleniumTests
             var avatars = driver.FindElements(By.ClassName("figure"));
             var actions = new Actions(driver);
 
-            // Наводимо мишку на першу аватарку
+            // РќР°РІРѕРґРёРјРѕ РјРёС€РєСѓ РЅР° РїРµСЂС€Сѓ Р°РІР°С‚Р°СЂРєСѓ
             actions.MoveToElement(avatars[0]).Perform();
 
-            // Шукаємо текст, який з'являється (user1)
+            // РЁСѓРєР°С”РјРѕ С‚РµРєСЃС‚, СЏРєРёР№ Р·'СЏРІР»СЏС”С‚СЊСЃСЏ (user1)
             var caption = avatars[0].FindElement(By.ClassName("figcaption"));
-            Assert.IsTrue(caption.Text.Contains("user1"), "Після наведення має з'явитися текст name: user1");
+            Assert.IsTrue(caption.Text.Contains("user1"), "РџС–СЃР»СЏ РЅР°РІРµРґРµРЅРЅСЏ РјР°С” Р·'СЏРІРёС‚РёСЃСЏ С‚РµРєСЃС‚ name: user1");
         }
 
         [TearDown]
